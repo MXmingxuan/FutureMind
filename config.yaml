@@ -1,0 +1,82 @@
+# ============================================================
+# future_trade 全局配置文件
+# ============================================================
+# 用途：
+#   - PTA 相关股票列表（东方财富公告同步）
+#   - 期货品种映射（100ppi 现货爬虫）
+#   - 其他全局参数
+#
+# 注意：敏感信息（如 Token）仍使用环境变量，
+#       可在 .env 中覆盖 config.yaml 里的默认值。
+# ============================================================
+
+# ------- 品种目录索引 -------
+# 用于 sync_notices.py
+# 每个品种的配置在 config/commodities/{name}.yaml
+commodities:
+  - pta
+  - px
+
+# ------- 100ppi 现货爬虫：品种映射 -------
+# 用于 crawl_100ppi_spot.py
+# commodity_master 表初始化数据：PTA=1, PX=2, MEG=3, MA=4, PP=5, PF=6
+spot_commodities:
+  - name: "PTA"
+    commodity_id: 1
+    code: "PTA"
+    exchange: "CZCE"
+  - name: "PX"
+    commodity_id: 2
+    code: "PX"
+    exchange: "CZCE"
+  - name: "MEG"
+    commodity_id: 3
+    code: "MEG"
+    exchange: "DCE"
+  - name: "乙二醇"
+    commodity_id: 3
+    code: "MEG"
+    exchange: "DCE"
+  - name: "MA"
+    commodity_id: 4
+    code: "MA"
+    exchange: "CZCE"
+  - name: "甲醇"
+    commodity_id: 4
+    code: "MA"
+    exchange: "CZCE"
+  - name: "PP"
+    commodity_id: 5
+    code: "PP"
+    exchange: "DCE"
+  - name: "短纤"
+    commodity_id: 6
+    code: "PF"
+    exchange: "CZCE"
+  - name: "PF"
+    commodity_id: 6
+    code: "PF"
+    exchange: "CZCE"
+
+# ------- Tushare 期货配置 -------
+tushare:
+  token: ""                               # 可在 .env 覆盖
+  trade_start_date: "20200101"             # 数据同步起始日期
+  exchanges:
+    - "CFFEX"
+    - "DCE"
+    - "CZCE"
+    - "SHFE"
+    - "INE"
+    - "GFEX"
+
+# ------- 爬虫通用配置 -------
+crawl:
+  log_dir: "logs"                          # 日志目录（相对项目根目录）
+  retry_times: 3
+  retry_delay_seconds: 2
+
+# ------- 同步通用配置 -------
+sync:
+  default_start_date: "20260101"            # 增量同步默认起始日期
+  api_rate_limit: 120                       # Tushare API 调用频率限制（次/分钟）

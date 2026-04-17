@@ -1,0 +1,26 @@
+# PX（对二甲苯）产业链配置文件
+# 本文件定义 PX 品种需要追踪的上市公司公告
+#
+# PX 是 PTA 的上游原料，主要生产商均为炼化一体化企业。
+# 可参考公司：荣盛石化（浙石化）、恒力石化、东方盛虹等。
+
+commodity_code: "PX"
+commodity_name: "对二甲苯"
+exchange: "CZCE"
+
+# 东方财富公告：需要追踪的股票列表
+# 注：以下为示例配置，请根据实际产业链调研结果补充调整
+companies:
+  - code: "002493"
+    name: "荣盛石化"
+    exchange: "SZSE"
+    chain_position: "上游原材料"
+  - code: "600346"
+    name: "恒力石化"
+    exchange: "SSE"
+    chain_position: "上游原材料"
+  - code: "000301"
+    name: "东方盛虹"
+    exchange: "SZSE"
+    chain_position: "上游原材料"
+  # TODO: 添加更多 PX 相关公司
